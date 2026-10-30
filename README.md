@@ -36,6 +36,12 @@ flowchart LR
 
 The realtime Worker owns the call state machine and audio. The web Worker handles the interface and business HTTP API. Durable Object storage is authoritative; D1 holds query projections. Human conversation audio bypasses the AI providers. See the [architecture](docs/architecture.md) for ownership, recovery, and deletion guarantees.
 
+## Nebius and NVIDIA integration
+
+NurseBridge uses NVIDIA's `nvidia/Nemotron-3_5-Lightning` model through **Nebius Token Factory** for two runtime tasks: generating the intake conversation through AssemblyAI's custom LLM connection, and extracting a structured intake draft from finalized caller statements. AssemblyAI handles transcription, turn detection, and speech output. The separate extraction request uses Nebius's OpenAI-compatible Chat Completions API with JSON schema output; local validation checks each fact against its supporting caller quote before accepting it.
+
+See the [Nebius extraction adapter](apps/realtime/src/providers/nebius.ts), [conversation adapter](apps/realtime/src/providers/voice-agent.ts), and [provider setup guide](docs/voice-agent.md). A [fictional local integration run](docs/evidence/polished-live-voice-2026-09-29.json) exercised the live providers and nurse handoff. The default `pnpm demo` walkthrough runs with external providers disabled.
+
 ## Local development
 
 Use Node **24.14.1** (`.node-version`) and pnpm **11.19.0** (`packageManager`).
@@ -131,3 +137,7 @@ Application case content defaults to seven days; workspace administrators can se
 | `scripts` | Local runtime, release checks and integration tooling |
 
 See [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md), [compatibility](docs/compatibility.md), and [production readiness](docs/production-readiness.md).
+
+## License
+
+[MIT](LICENSE), copyright 2026 Xuefeng Zhu.
